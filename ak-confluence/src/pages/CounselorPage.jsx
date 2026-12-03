@@ -21,7 +21,7 @@ export default function CounselorPage() {
   usePageMetadata(counselor?.seo, counselor?.name, counselor?.shortIntro || counselor?.bio)
 
   if (loadedSlug !== slug) return <section className="min-h-[60vh] flex items-center justify-center"><p className="text-sm text-[#82a396]">Loading…</p></section>
-  if (!counselor) return <section className="min-h-[60vh] flex flex-col items-center justify-center px-6 text-center"><h1 className="font-[var(--font-display)] text-4xl text-[#383838]">Counselor profile not found</h1><Link to="/#counselors" className="btn-primary mt-6">Meet our counselors</Link></section>
+  if (!counselor) return <section className="min-h-[60vh] flex flex-col items-center justify-center px-6 text-center"><h1 className="font-[var(--font-display)] text-4xl text-[#383838]">Provider profile not found</h1><Link to="/#counselors" className="btn-primary mt-6">Meet our providers</Link></section>
 
   const photo = urlFor(counselor.photo)?.width(1000).height(1200).fit('crop').auto('format').url()
   const availability = {open: 'Accepting clients', full: 'Currently full', waitlist: 'Waitlist', unavailable: 'Not currently accepting clients'}[counselor.status]
@@ -33,7 +33,7 @@ export default function CounselorPage() {
       <header className="px-6 lg:px-20 pt-36 pb-14 lg:pt-44 lg:pb-20 bg-[#e8e4dc]">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.7fr)] gap-10 items-center">
           <div>
-            <Link to="/#counselors" className="text-xs uppercase tracking-[0.2em] text-[#82a396] mb-6 inline-block">Our counselors</Link>
+            <Link to="/#counselors" className="text-xs uppercase tracking-[0.2em] text-[#82a396] mb-6 inline-block">Our providers</Link>
             <h1 className="font-[var(--font-display)] text-[clamp(2.5rem,7vw,5rem)] leading-[1.05] text-[#383838]">{counselor.name}</h1>
             <p className="mt-4 text-[#a38d7a]">{[counselor.role, counselor.title, counselor.pronouns].filter(Boolean).join(' · ')}</p>
             {availability && <p className="mt-4 text-sm text-[#6b8f80]">{availability}</p>}

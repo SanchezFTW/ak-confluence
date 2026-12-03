@@ -116,7 +116,7 @@ export default function NewsletterPage() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#82a396] inline-block" /> From the Confluence Couch
             </p>
             <h1 className="reveal-up font-[var(--font-display)] text-[clamp(1.8rem,5vw,4.5rem)] font-light text-[#383838] leading-[1.05] mb-6">
-              Real talk from <em className="text-[#82a396] italic">our counselors</em>
+              Real talk from <em className="text-[#82a396] italic">our providers</em>
             </h1>
             <p className="reveal-up font-[var(--font-body)] text-[#a38d7a] font-light text-base lg:text-lg leading-relaxed">
               Straightforward advice, practical tips, and real-life strategies for everyday life, from the team at akConfluence.

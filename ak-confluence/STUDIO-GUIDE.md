@@ -11,7 +11,7 @@ The Studio is organized by what you're trying to change. Everything you edit her
 | The headline, intro, or photo at the top of the home page | Home & Site Info → **Homepage** (1. Hero) |
 | The services cards on the home page | Home & Site Info → **Homepage** (2. Services) |
 | The green "What are we working with?" band | Home & Site Info → **Homepage** (3. band) |
-| The "Find your counselor" heading | Home & Site Info → **Homepage** (4. Counselors) |
+| The "Find your provider" heading | Home & Site Info → **Homepage** (4. Providers) |
 | The "What providers are saying" heading or founder note | Home & Site Info → **Homepage** (5. Endorsements) |
 | The "Frequently asked" heading or the "Still have questions?" link | Home & Site Info → **Homepage** (6. FAQ) |
 | The menu links at the top of every page | Home & Site Info → **Navigation & Footer** |
@@ -37,9 +37,17 @@ The Studio is organized by what you're trying to change. Everything you edit her
 3. Set **Availability** (Open / Full / Waitlist / Unavailable).
 4. Turn on **Founder** only if they're the founder.
 5. Pick their **Concerns** and **Services** from the lists.
+   - For the Psychiatrist who offers medication management, pick **Medication** under **Concerns they work with**.
 6. Add a **Booking link** (their intake/booking URL) if they take clients.
 7. Set **Display order** (lower number = earlier in the list).
 8. Press **Publish**.
+
+### Add the Medication filter option
+1. Go to **What We Offer → Concerns** and create a concern named exactly **Medication** (if one does not already exist).
+2. Turn on **Show as a filter on the Counselors page** and publish it.
+3. In the Psychiatrist's counselor document, select **Medication** in **Concerns they work with** and publish the profile.
+
+The **Medication** filter chip is always available on the counselors grid. The concern reference on the provider profile is what makes that profile appear when visitors select it.
 
 ### Add a FAQ
 1. Go to **What We Offer → FAQs** and click **+**.

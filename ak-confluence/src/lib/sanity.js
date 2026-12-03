@@ -9,7 +9,7 @@ export const client = createClient({
   dataset: import.meta.env.VITE_SANITY_DATASET || 'production',
   apiVersion: import.meta.env.VITE_SANITY_API_VERSION || '2024-01-01',
   perspective: 'published',
-  useCdn: true,
+  useCdn: false,
 })
 
 const builder = createImageUrlBuilder(client)
@@ -131,7 +131,7 @@ export function getPostBySlug(slug) {
 
 export function getCounselors() {
   return client.fetch(
-    `*[_type == "counselor" && coalesce(websiteVisible, true) && coalesce(featureOnHomepage, true)] | order(order asc){${COUNSELOR_FIELDS}}`
+    `*[_type == "counselor" && coalesce(websiteVisible, true)] | order(order asc){${COUNSELOR_FIELDS}}`
   )
 }
 
@@ -231,7 +231,7 @@ export async function getSiteSettings() {
       headerNavigation[]{${SITE_LINK_FIELDS}},
       primaryConsultationLink{${SITE_LINK_FIELDS}},
       footerLinkGroups[]{title, links[]{${SITE_LINK_FIELDS}}},
-      publicPhone, publicEmail, officeAddress, officeHours,
+      publicPhone, publicFax, publicEmail, officeAddress, officeHours,
       socialLinks[]{platform, url},
       contactIntroduction,
       newsletterHeading, newsletterCopy, newsletterConfirmation,
@@ -244,7 +244,7 @@ export async function getSiteSettings() {
       defaultSeo
     }`),
     client.fetch(`*[_type == "navigation"][0]{navLinks[]{label, url, openInNewTab}, bookNowLabel, bookNowUrl, bookNowOpenInNewTab, footerTagline, footerLinkGroups[]{title, links[]{label, url, openInNewTab}}}`),
-    client.fetch(`*[_type == "contactOffice"][0]{officeAddress, email, phone, officeHours, socialLinks[]{platform, url}}`),
+    client.fetch(`*[_type == "contactOffice"][0]{officeAddress, email, phone, fax, officeHours, socialLinks[]{platform, url}}`),
     client.fetch(`*[_type == "newsletter"][0]{monthlyEnabled, monthlyHeading, monthlySubtitle, monthlyEmailPlaceholder, monthlyOptInText, monthlyButtonLabel, monthlySuccessMessage, guideHeadingLead, guideHeadingAccent, guideDescription, guideEmailPlaceholder, guideOptInText, guideButtonLabel, guideSuccessMessage, guideFile, guideUrl, guideDownloadLabel, guidePageEyebrow, guidePageTitleLead, guidePageTitleAccent, guidePageIntroduction, guidePagePoints[]{title, body}}`),
     client.fetch(`*[_type == "announcement"][0]{enabled, message, link{label, url, openInNewTab}, startsAt, endsAt}`),
     client.fetch(`*[_type == "seoDefaults"][0]{siteName, defaultSeo, defaultShareImage, homeSeo, counselorsSeo, concernsSeo, newsletterSeo}`),
@@ -261,6 +261,7 @@ export async function getSiteSettings() {
     footerTagline: pick(nav?.footerTagline, legacy?.footerTagline),
     footerLinkGroups: pick(nav?.footerLinkGroups, legacy?.footerLinkGroups),
     publicPhone: pick(contactOffice?.phone, legacy?.publicPhone),
+    publicFax: pick(contactOffice?.fax, legacy?.publicFax),
     publicEmail: pick(contactOffice?.email, legacy?.publicEmail),
     officeAddress: pick(contactOffice?.officeAddress, legacy?.officeAddress),
     officeHours: pick(contactOffice?.officeHours, legacy?.officeHours),

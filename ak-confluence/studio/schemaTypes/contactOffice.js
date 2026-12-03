@@ -30,6 +30,12 @@ export default defineType({
       description: 'The public phone number, shown as "Call or Text".',
     }),
     defineField({
+      name: 'fax',
+      title: 'Fax',
+      type: 'string',
+      description: 'The public fax number shown in the footer and on the Contact page.',
+    }),
+    defineField({
       name: 'officeHours',
       title: 'Office hours',
       type: 'array',

@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCounselors, getConcerns, urlFor } from "../lib/sanity";
+import {replaceCounselorWithProvider} from "../lib/providerDisplayText";
 
 const FILTER_SPECIALTIES = [
   'Grief & Loss',
@@ -9,6 +10,7 @@ const FILTER_SPECIALTIES = [
   'Anxiety',
   'Depression',
   'EMDR & Brainspotting',
+  'Medication',
 ];
 
 const roleLine = (c) => {
@@ -27,6 +29,9 @@ export default function CounselorGrid({homePage}) {
   const detailRef = useRef(null);
   const intro = homePage?.counselorsIntro || {};
   const supporting = homePage?.counselorsSupporting || 'Every path is different. Filter by what matters to you and find the right fit for your journey.';
+  const eyebrow = replaceCounselorWithProvider(intro.eyebrow || 'Our providers');
+  const heading = replaceCounselorWithProvider(intro.heading || 'Find your');
+  const accent = replaceCounselorWithProvider(intro.accent || 'provider');
 
   useEffect(() => {
     let active = true;
@@ -45,10 +50,12 @@ export default function CounselorGrid({homePage}) {
     return () => { active = false; };
   }, []);
 
-  const filterSpecialties = useMemo(
-    () => concerns.length ? concerns.filter((c) => c.showAsFilter).map((c) => c.name) : FILTER_SPECIALTIES,
-    [concerns],
-  );
+  const filterSpecialties = useMemo(() => {
+    const configured = concerns.length
+      ? concerns.filter((c) => c.showAsFilter).map((c) => c.name)
+      : FILTER_SPECIALTIES;
+    return [...new Set([...configured, 'Medication'])];
+  }, [concerns]);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
@@ -113,6 +120,15 @@ export default function CounselorGrid({homePage}) {
           cursor: pointer;
           transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
+        .cg-provider-card {
+          flex: 0 1 calc((100% - 1rem) / 2);
+          min-width: 0;
+        }
+        @media (min-width: 768px) {
+          .cg-provider-card {
+            flex-basis: calc((100% - 2rem) / 3);
+          }
+        }
         .cg-card:hover {
           transform: translateY(-4px);
           box-shadow: 0 8px 24px rgba(56, 56, 56, 0.08);
@@ -133,6 +149,7 @@ export default function CounselorGrid({homePage}) {
         }
 
         .cg-detail-panel {
+          flex: 0 0 100%;
           animation: cgSlideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes cgSlideDown {
@@ -145,10 +162,10 @@ export default function CounselorGrid({homePage}) {
         {/* Section header */}
         <div className="mb-14 max-w-2xl">
           <p className="text-[#82a396] text-[9px] tracking-[0.4em] uppercase font-medium mb-6 flex items-center gap-2 font-[var(--font-mono)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#82a396] inline-block" /> {intro.eyebrow || 'Our counselors'}
+            <span className="w-1.5 h-1.5 rounded-full bg-[#82a396] inline-block" /> {eyebrow}
           </p>
           <h2 className="font-[var(--font-display)] text-[clamp(2.5rem,5vw,4rem)] font-light text-[#383838] leading-[1.05] mb-6">
-            {intro.heading || 'Find your'} <em className="text-[#82a396] italic">{intro.accent || 'counselor'}</em>
+            {heading} <em className="text-[#82a396] italic">{accent}</em>
           </h2>
           <p className="font-[var(--font-body)] text-[#a38d7a] font-light text-lg leading-relaxed">
             {supporting}
@@ -192,14 +209,14 @@ export default function CounselorGrid({homePage}) {
         </div>
 
         {/* Card grid — detail panel injects inline after the clicked card's row */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-[960px] mx-auto">
+        <div className="flex max-w-[960px] mx-auto w-full flex-col gap-4">
           {loading
-            ? Array.from({ length: 6 }).map((_, i) => (
+            ? <div className="flex w-full flex-wrap justify-center gap-4">{Array.from({ length: 6 }).map((_, i) => (
                 <div
                   key={i}
-                  className="rounded-xl overflow-hidden bg-[#f5f2ed]/60 border border-[#383838]/5 aspect-[3/4] animate-pulse"
+                  className="cg-provider-card rounded-xl overflow-hidden bg-[#f5f2ed]/60 border border-[#383838]/5 aspect-[3/4] animate-pulse"
                 />
-              ))
+              ))}</div>
             : (() => {
             const cols = colCount;
             const rows = [];
@@ -209,16 +226,16 @@ export default function CounselorGrid({homePage}) {
               const rowHasExpanded = rowItems.some((c) => c.id === expandedId);
 
               rows.push(
-                <React.Fragment key={`row-${rowIndex}`}>
+                <div key={`row-${rowIndex}`} className="flex w-full flex-wrap justify-center gap-4">
                   {rowItems.map((c, j) => {
                     const photoUrl = urlFor(c.photo)?.width(600).height(600).fit('crop').auto('format').url();
                     return (
                     <button
                       type="button"
                       key={c.id}
-                      className="cg-card cg-enter w-full rounded-xl overflow-hidden bg-[#f5f2ed]/60 border border-[#383838]/5 text-left"
+                      className="cg-card cg-provider-card cg-enter rounded-xl overflow-hidden bg-[#f5f2ed]/60 border border-[#383838]/5 text-left"
                       onClick={() => handleExpand(c.id)}
-                      aria-label={`${expandedId === c.id ? 'Close' : 'View'} ${c.name}'s counselor details`}
+                      aria-label={`${expandedId === c.id ? 'Close' : 'View'} ${c.name}'s provider details`}
                       aria-expanded={expandedId === c.id}
                       style={{
                         animationDelay: `${(i + j) * 0.06}s`,
@@ -257,7 +274,7 @@ export default function CounselorGrid({homePage}) {
                   {rowHasExpanded && expanded && (
                     <div
                       ref={detailRef}
-                      className="cg-detail-panel col-span-full"
+                      className="cg-detail-panel w-full"
                     >
                       <div
                         className="bg-white/80 backdrop-blur-sm rounded-2xl border border-[#383838]/5 overflow-hidden shadow-lg shadow-[#383838]/5"
@@ -322,7 +339,7 @@ export default function CounselorGrid({homePage}) {
                       </div>
                     </div>
                   )}
-                </React.Fragment>
+                </div>
               );
             }
             return rows;

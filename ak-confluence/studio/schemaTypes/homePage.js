@@ -9,7 +9,7 @@ export default defineType({
     {name: 'hero', title: '1. Hero', default: true},
     {name: 'services', title: '2. Services section'},
     {name: 'concernsBand', title: '3. "What are we working with?" band'},
-    {name: 'counselors', title: '4. Counselors section'},
+    {name: 'counselors', title: '4. Providers section'},
     {name: 'endorsements', title: '5. Provider endorsements section'},
     {name: 'faq', title: '6. FAQ section'},
   ],
@@ -35,7 +35,7 @@ export default defineType({
     }),
     defineField({name: 'heroIntro', title: 'Intro sentence', type: 'text', rows: 2, group: 'hero'}),
     defineField({name: 'heroImage', title: 'Background photo', type: 'image', options: {hotspot: true}, group: 'hero'}),
-    defineField({name: 'heroButtonLabel', title: 'Button label', type: 'string', group: 'hero', description: 'e.g. "Meet our counselors".'}),
+    defineField({name: 'heroButtonLabel', title: 'Button label', type: 'string', group: 'hero', description: 'e.g. "Meet our providers".'}),
     defineField({name: 'heroButtonLink', title: 'Button link', type: 'link', group: 'hero'}),
 
     // 2. Services section
@@ -55,8 +55,8 @@ export default defineType({
     defineField({name: 'concernsBandButtonLabel', title: 'Button label', type: 'string', group: 'concernsBand'}),
     defineField({name: 'concernsBandButtonLink', title: 'Button link', type: 'link', group: 'concernsBand'}),
 
-    // 4. Counselors section
-    defineField({name: 'counselorsIntro', title: 'Section heading', type: 'sectionIntro', group: 'counselors', description: 'e.g. "Find your counselor".'}),
+    // 4. Providers section
+    defineField({name: 'counselorsIntro', title: 'Section heading', type: 'sectionIntro', group: 'counselors', description: 'e.g. "Find your provider".'}),
     defineField({name: 'counselorsSupporting', title: 'Supporting sentence', type: 'text', rows: 3, group: 'counselors'}),
 
     // 5. Provider endorsements section

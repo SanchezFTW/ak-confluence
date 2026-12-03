@@ -62,6 +62,7 @@ export default defineType({
       ]}],
     }),
     defineField({name: 'publicPhone', title: 'Public phone', type: 'string', group: 'contact'}),
+    defineField({name: 'publicFax', title: 'Public fax', type: 'string', group: 'contact'}),
     defineField({name: 'publicEmail', title: 'Public email', type: 'email', group: 'contact'}),
     defineField({
       name: 'officeAddress',

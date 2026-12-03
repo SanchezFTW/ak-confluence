@@ -11,7 +11,7 @@ The Studio is organized by what you're trying to change. Everything you edit her
 | The headline, intro, or photo at the top of the home page | Home & Site Info → **Homepage** (1. Hero) |
 | The services cards on the home page | Home & Site Info → **Homepage** (2. Services) |
 | The green "What are we working with?" band | Home & Site Info → **Homepage** (3. band) |
-| The "Find your counselor" heading | Home & Site Info → **Homepage** (4. Counselors) |
+| The "Find your provider" heading | Home & Site Info → **Homepage** (4. Providers) |
 | The "What providers are saying" heading or founder note | Home & Site Info → **Homepage** (5. Endorsements) |
 | The "Frequently asked" heading or the "Still have questions?" link | Home & Site Info → **Homepage** (6. FAQ) |
 | The menu links at the top of every page | Home & Site Info → **Navigation & Footer** |

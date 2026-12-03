@@ -7,6 +7,7 @@ import { ArrowRight, ThumbsUp } from '@phosphor-icons/react';
 import { AnimatedLogo } from '../components/brand/AnimatedLogo';
 import CounselorGrid from '../components/CounselorGrid';
 import { getHomePage, getServices, getFaqs, getProviderEndorsements, urlFor } from '../lib/sanity';
+import {replaceCounselorWithProvider} from '../lib/providerDisplayText';
 import {PortableText} from '../lib/portableText';
 import {usePageMetadata} from '../lib/usePageMetadata';
 
@@ -36,7 +37,7 @@ function Hero({homePage, settings}) {
   const eyebrow = homePage?.heroEyebrow || 'Therapy & Counseling, Anchorage, AK';
   const headingLead = homePage?.heroHeadingLead || 'Finding your way';
   const headingPrefix = homePage?.heroHeadingSecondPrefix || 'to';
-  const ctaLabel = homePage?.heroButtonLabel || 'Meet our counselors';
+  const ctaLabel = replaceCounselorWithProvider(homePage?.heroButtonLabel || 'Meet our providers');
   const ctaHref = homePage?.heroButtonLink?.url || '#counselors';
 
   useEffect(() => {

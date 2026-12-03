@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCounselors, getConcerns, urlFor } from "../lib/sanity";
+import {replaceCounselorWithProvider} from "../lib/providerDisplayText";
 
 const FILTER_SPECIALTIES = [
   'Grief & Loss',
@@ -28,6 +29,9 @@ export default function CounselorGrid({homePage}) {
   const detailRef = useRef(null);
   const intro = homePage?.counselorsIntro || {};
   const supporting = homePage?.counselorsSupporting || 'Every path is different. Filter by what matters to you and find the right fit for your journey.';
+  const eyebrow = replaceCounselorWithProvider(intro.eyebrow || 'Our providers');
+  const heading = replaceCounselorWithProvider(intro.heading || 'Find your');
+  const accent = replaceCounselorWithProvider(intro.accent || 'provider');
 
   useEffect(() => {
     let active = true;
@@ -158,10 +162,10 @@ export default function CounselorGrid({homePage}) {
         {/* Section header */}
         <div className="mb-14 max-w-2xl">
           <p className="text-[#82a396] text-[9px] tracking-[0.4em] uppercase font-medium mb-6 flex items-center gap-2 font-[var(--font-mono)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#82a396] inline-block" /> {intro.eyebrow || 'Our counselors'}
+            <span className="w-1.5 h-1.5 rounded-full bg-[#82a396] inline-block" /> {eyebrow}
           </p>
           <h2 className="font-[var(--font-display)] text-[clamp(2.5rem,5vw,4rem)] font-light text-[#383838] leading-[1.05] mb-6">
-            {intro.heading || 'Find your'} <em className="text-[#82a396] italic">{intro.accent || 'counselor'}</em>
+            {heading} <em className="text-[#82a396] italic">{accent}</em>
           </h2>
           <p className="font-[var(--font-body)] text-[#a38d7a] font-light text-lg leading-relaxed">
             {supporting}
@@ -231,7 +235,7 @@ export default function CounselorGrid({homePage}) {
                       key={c.id}
                       className="cg-card cg-provider-card cg-enter rounded-xl overflow-hidden bg-[#f5f2ed]/60 border border-[#383838]/5 text-left"
                       onClick={() => handleExpand(c.id)}
-                      aria-label={`${expandedId === c.id ? 'Close' : 'View'} ${c.name}'s counselor details`}
+                      aria-label={`${expandedId === c.id ? 'Close' : 'View'} ${c.name}'s provider details`}
                       aria-expanded={expandedId === c.id}
                       style={{
                         animationDelay: `${(i + j) * 0.06}s`,

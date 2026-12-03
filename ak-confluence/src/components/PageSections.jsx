@@ -5,6 +5,7 @@ import {PortableText} from '../lib/portableText'
 import {resolveSiteLink, urlFor} from '../lib/sanity'
 import {useClock} from '../lib/useClock'
 import {getWorkshopState} from '../lib/workshopStatus'
+import {replaceCounselorWithProvider} from '../lib/providerDisplayText'
 
 function SiteAnchor({link, children, className}) {
   const href = resolveSiteLink(link)
@@ -49,7 +50,7 @@ function CounselorCards({counselors = []}) {
         const Card = counselor.slug ? Link : 'article'
         return (
           <Card key={counselor.id || counselor.name} {...(counselor.slug ? {to: `/counselors/${counselor.slug}`} : {})} className="flex-[0_1_100%] sm:flex-[0_1_calc((100%_-_1.25rem)/2)] lg:flex-[0_1_calc((100%_-_2.5rem)/3)] min-w-0 overflow-hidden bg-white border border-[#383838]/5 rounded-xl">
-            {image && <img src={image} alt={counselor.photo?.alt || `${counselor.name}, ${counselor.title || 'counselor'}`} className="aspect-square w-full object-cover" loading="lazy" />}
+            {image && <img src={image} alt={counselor.photo?.alt || `${counselor.name}, ${counselor.title || 'provider'}`} className="aspect-square w-full object-cover" loading="lazy" />}
             <div className="p-5">
               <h3 className="font-[var(--font-heading)] text-xl text-[#383838]">{counselor.name}</h3>
               {(counselor.role || counselor.title) && <p className="text-sm text-[#a38d7a] mt-1">{[counselor.role, counselor.title].filter(Boolean).join(' · ')}</p>}
@@ -127,7 +128,10 @@ function Endorsements({endorsements = []}) {
 function Section({section}) {
   if (!section || section.enabled === false) return null
   const standard = 'px-6 lg:px-20 py-14 lg:py-20'
-  const title = section.heading && <Heading>{section.heading}</Heading>
+  const heading = section._type === 'counselorCardsSection'
+    ? replaceCounselorWithProvider(section.heading)
+    : section.heading
+  const title = heading && <Heading>{heading}</Heading>
 
   if (section._type === 'heroSection') {
     const image = urlFor(section.image)?.width(2000).fit('crop').auto('format').url()

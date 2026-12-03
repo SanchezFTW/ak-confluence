@@ -20,6 +20,7 @@ import WorkshopPage from './pages/WorkshopPage';
 import CounselorPage from './pages/CounselorPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { getSiteSettings, resolveSiteLink } from './lib/sanity';
+import {replaceCounselorWithProvider} from './lib/providerDisplayText';
 import {PageMetadataContext} from './lib/usePageMetadata';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -201,7 +202,8 @@ function Footer({settings}) {
           {settings?.footerLinkGroups?.length > 0 && <nav aria-label="Footer links" className="mt-10 border-t border-white/10 pt-8 grid grid-cols-2 md:grid-cols-4 gap-6">
             {settings.footerLinkGroups.map((group) => <div key={group.title}><h4 className="font-[var(--font-mono)] text-[10px] tracking-[0.2em] uppercase text-[#82a396] mb-3">{group.title}</h4><ul className="space-y-2">{group.links?.map((link) => {
               const href = resolveSiteLink(link)
-              return href ? <li key={`${link.label}-${href}`}>{href.startsWith('/') && !link.openInNewTab ? <Link to={href} className="text-sm text-[#f5f2ed]/50 hover:text-[#f5f2ed]">{link.label}</Link> : <a href={href} target={link.openInNewTab ? '_blank' : undefined} rel={link.openInNewTab ? 'noopener noreferrer' : undefined} className="text-sm text-[#f5f2ed]/50 hover:text-[#f5f2ed]">{link.label}</a>}</li> : null
+              const label = replaceCounselorWithProvider(link.label)
+              return href ? <li key={`${link.label}-${href}`}>{href.startsWith('/') && !link.openInNewTab ? <Link to={href} className="text-sm text-[#f5f2ed]/50 hover:text-[#f5f2ed]">{label}</Link> : <a href={href} target={link.openInNewTab ? '_blank' : undefined} rel={link.openInNewTab ? 'noopener noreferrer' : undefined} className="text-sm text-[#f5f2ed]/50 hover:text-[#f5f2ed]">{label}</a>}</li> : null
             })}</ul></div>)}
           </nav>}
         </div>
@@ -374,12 +376,12 @@ function App() {
 
   const fallbackNavLinks = [
     {label: 'Services', href: '/#services'},
-    {label: 'Counselors', href: '/#counselors'},
+    {label: 'Providers', href: '/#counselors'},
     {label: 'Newsletter', href: '/newsletter'},
     {label: 'Contact', href: '/contact'},
   ];
   const desktopNavLinks = siteSettings?.headerNavigation?.length
-    ? siteSettings.headerNavigation.map((link) => ({label: link.label, href: resolveSiteLink(link), openInNewTab: link.openInNewTab})).filter((link) => link.href)
+    ? siteSettings.headerNavigation.map((link) => ({label: replaceCounselorWithProvider(link.label), href: resolveSiteLink(link), openInNewTab: link.openInNewTab})).filter((link) => link.href)
     : fallbackNavLinks;
   const primaryCta = siteSettings?.primaryConsultationLink
     ? {label: siteSettings.primaryConsultationLink.label, href: resolveSiteLink(siteSettings.primaryConsultationLink), openInNewTab: siteSettings.primaryConsultationLink.openInNewTab}

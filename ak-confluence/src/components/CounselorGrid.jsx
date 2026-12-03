@@ -9,6 +9,7 @@ const FILTER_SPECIALTIES = [
   'Anxiety',
   'Depression',
   'EMDR & Brainspotting',
+  'Medication',
 ];
 
 const roleLine = (c) => {
@@ -45,10 +46,12 @@ export default function CounselorGrid({homePage}) {
     return () => { active = false; };
   }, []);
 
-  const filterSpecialties = useMemo(
-    () => concerns.length ? concerns.filter((c) => c.showAsFilter).map((c) => c.name) : FILTER_SPECIALTIES,
-    [concerns],
-  );
+  const filterSpecialties = useMemo(() => {
+    const configured = concerns.length
+      ? concerns.filter((c) => c.showAsFilter).map((c) => c.name)
+      : FILTER_SPECIALTIES;
+    return [...new Set([...configured, 'Medication'])];
+  }, [concerns]);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');

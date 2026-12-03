@@ -186,6 +186,7 @@ function Footer({settings}) {
               <div className="flex flex-col gap-2 font-[var(--font-body)] text-[#f5f2ed]/50 text-sm">
                 <a href={`mailto:${settings?.publicEmail || 'info@akconfluence.com'}`} className="hover:text-[#f5f2ed] transition-colors">{settings?.publicEmail || 'info@akconfluence.com'}</a>
                 <a href={`tel:${(settings?.publicPhone || '907-313-4433').replace(/[^+\d]/g, '')}`} className="hover:text-[#f5f2ed] transition-colors">Call or Text: {settings?.publicPhone || '(907) 313-4433'}</a>
+                <a href={`tel:${(settings?.publicFax || '(855) 878-1928').replace(/[^+\d]/g, '')}`} className="hover:text-[#f5f2ed] transition-colors">Fax: {settings?.publicFax || '(855) 878-1928'}</a>
               </div>
             </div>
 

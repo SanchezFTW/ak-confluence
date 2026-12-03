@@ -153,6 +153,7 @@ const contactOffice = {
   officeAddress: {_type: 'object', city: 'Anchorage', region: 'Alaska'},
   email: 'info@akconfluence.com',
   phone: '907-313-4433',
+  fax: '(855) 878-1928',
   officeHours: [
     {_key: 'weekdays', _type: 'object', days: 'Mon–Fri', opens: '8am', closes: '6pm'},
     {_key: 'saturday', _type: 'object', days: 'Sat', opens: '8am', closes: '2pm'},

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getCounselors, getConcerns, urlFor } from "../lib/sanity";
 
@@ -113,6 +113,15 @@ export default function CounselorGrid({homePage}) {
           cursor: pointer;
           transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
+        .cg-provider-card {
+          flex: 0 1 calc((100% - 1rem) / 2);
+          min-width: 0;
+        }
+        @media (min-width: 768px) {
+          .cg-provider-card {
+            flex-basis: calc((100% - 2rem) / 3);
+          }
+        }
         .cg-card:hover {
           transform: translateY(-4px);
           box-shadow: 0 8px 24px rgba(56, 56, 56, 0.08);
@@ -133,6 +142,7 @@ export default function CounselorGrid({homePage}) {
         }
 
         .cg-detail-panel {
+          flex: 0 0 100%;
           animation: cgSlideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes cgSlideDown {
@@ -192,14 +202,14 @@ export default function CounselorGrid({homePage}) {
         </div>
 
         {/* Card grid — detail panel injects inline after the clicked card's row */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-[960px] mx-auto">
+        <div className="flex max-w-[960px] mx-auto w-full flex-col gap-4">
           {loading
-            ? Array.from({ length: 6 }).map((_, i) => (
+            ? <div className="flex w-full flex-wrap justify-center gap-4">{Array.from({ length: 6 }).map((_, i) => (
                 <div
                   key={i}
-                  className="rounded-xl overflow-hidden bg-[#f5f2ed]/60 border border-[#383838]/5 aspect-[3/4] animate-pulse"
+                  className="cg-provider-card rounded-xl overflow-hidden bg-[#f5f2ed]/60 border border-[#383838]/5 aspect-[3/4] animate-pulse"
                 />
-              ))
+              ))}</div>
             : (() => {
             const cols = colCount;
             const rows = [];
@@ -209,14 +219,14 @@ export default function CounselorGrid({homePage}) {
               const rowHasExpanded = rowItems.some((c) => c.id === expandedId);
 
               rows.push(
-                <React.Fragment key={`row-${rowIndex}`}>
+                <div key={`row-${rowIndex}`} className="flex w-full flex-wrap justify-center gap-4">
                   {rowItems.map((c, j) => {
                     const photoUrl = urlFor(c.photo)?.width(600).height(600).fit('crop').auto('format').url();
                     return (
                     <button
                       type="button"
                       key={c.id}
-                      className="cg-card cg-enter w-full rounded-xl overflow-hidden bg-[#f5f2ed]/60 border border-[#383838]/5 text-left"
+                      className="cg-card cg-provider-card cg-enter rounded-xl overflow-hidden bg-[#f5f2ed]/60 border border-[#383838]/5 text-left"
                       onClick={() => handleExpand(c.id)}
                       aria-label={`${expandedId === c.id ? 'Close' : 'View'} ${c.name}'s counselor details`}
                       aria-expanded={expandedId === c.id}
@@ -257,7 +267,7 @@ export default function CounselorGrid({homePage}) {
                   {rowHasExpanded && expanded && (
                     <div
                       ref={detailRef}
-                      className="cg-detail-panel col-span-full"
+                      className="cg-detail-panel w-full"
                     >
                       <div
                         className="bg-white/80 backdrop-blur-sm rounded-2xl border border-[#383838]/5 overflow-hidden shadow-lg shadow-[#383838]/5"
@@ -322,7 +332,7 @@ export default function CounselorGrid({homePage}) {
                       </div>
                     </div>
                   )}
-                </React.Fragment>
+                </div>
               );
             }
             return rows;

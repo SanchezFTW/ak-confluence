@@ -43,12 +43,12 @@ function CounselorCards({counselors = []}) {
   const visible = counselors.filter((counselor) => counselor?.name)
   if (!visible.length) return null
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+    <div className="flex flex-wrap justify-center gap-5 mt-8">
       {visible.map((counselor) => {
         const image = urlFor(counselor.photo)?.width(600).height(600).fit('crop').auto('format').url()
         const Card = counselor.slug ? Link : 'article'
         return (
-          <Card key={counselor.id || counselor.name} {...(counselor.slug ? {to: `/counselors/${counselor.slug}`} : {})} className="block overflow-hidden bg-white border border-[#383838]/5 rounded-xl">
+          <Card key={counselor.id || counselor.name} {...(counselor.slug ? {to: `/counselors/${counselor.slug}`} : {})} className="flex-[0_1_100%] sm:flex-[0_1_calc((100%_-_1.25rem)/2)] lg:flex-[0_1_calc((100%_-_2.5rem)/3)] min-w-0 overflow-hidden bg-white border border-[#383838]/5 rounded-xl">
             {image && <img src={image} alt={counselor.photo?.alt || `${counselor.name}, ${counselor.title || 'counselor'}`} className="aspect-square w-full object-cover" loading="lazy" />}
             <div className="p-5">
               <h3 className="font-[var(--font-heading)] text-xl text-[#383838]">{counselor.name}</h3>

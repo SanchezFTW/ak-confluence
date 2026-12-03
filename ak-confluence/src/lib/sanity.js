@@ -9,7 +9,7 @@ export const client = createClient({
   dataset: import.meta.env.VITE_SANITY_DATASET || 'production',
   apiVersion: import.meta.env.VITE_SANITY_API_VERSION || '2024-01-01',
   perspective: 'published',
-  useCdn: true,
+  useCdn: false,
 })
 
 const builder = createImageUrlBuilder(client)
@@ -131,7 +131,7 @@ export function getPostBySlug(slug) {
 
 export function getCounselors() {
   return client.fetch(
-    `*[_type == "counselor" && coalesce(websiteVisible, true) && coalesce(featureOnHomepage, true)] | order(order asc){${COUNSELOR_FIELDS}}`
+    `*[_type == "counselor" && coalesce(websiteVisible, true)] | order(order asc){${COUNSELOR_FIELDS}}`
   )
 }
 
